@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MeshShell } from "@baditaflorin/mesh-common";
+import { MeshShell, initialMeshRoomId } from "@baditaflorin/mesh-common";
 import { QuietQuest, type Mode } from "./features/quiet/QuietQuest";
 import { SettingsExtras } from "./features/settings/SettingsExtras";
 import { appConfig } from "./shared/config";
@@ -22,7 +22,7 @@ function readNumber(key: string, fallback: number): number {
 }
 
 export function App() {
-  const [roomId, setRoomId] = useState(() => readString(STORAGE.room, "default"));
+  const [roomId, setRoomId] = useState(() => initialMeshRoomId(appConfig));
   const [durationMin, setDurationMin] = useState(() =>
     Math.max(1, Math.min(180, readNumber(STORAGE.duration, 30))),
   );
